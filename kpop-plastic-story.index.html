@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>為什麼我們還在買CD？K-pop應援經濟下的塑膠污染危機</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .article-wrap p + p { margin-top: 1.5em; }
+</style>
+<style>
+  :root {
+    --ink: #1a1a18;
+    --cream: #f5f2eb;
+    --paper: #faf8f3;
+    --sage: #4a7c59;
+    --sage-light: #7aad89;
+    --sage-pale: #d4e9d9;
+    --rust: #c0392b;
+    --rust-pale: #fadbd8;
+    --gold: #c49a3c;
+    --muted: #6b6b62;
+    --border: #d9d5c9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 2.5;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(74,124,89,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 70%, rgba(192,57,43,0.12) 0%, transparent 55%),
+      linear-gradient(180deg, #0d0d0b 0%, #1a1a18 50%, #121210 100%);
+  }
+
+  /* vinyl record decoration */
+  .vinyl {
+    position: absolute;
+    top: -80px;
+    right: -100px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at 50% 50%, #2a2a27 0%, #111110 30%, #1e1e1b 31%, #0d0d0b 60%, #1a1a18 61%, #0a0a08 100%);
+    opacity: 0.45;
+    animation: spin 30s linear infinite;
+  }
+
+  .vinyl::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2a2a27 40%, #111110 100%);
+    box-shadow: 0 0 0 3px rgba(74,124,89,0.3);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--sage-light);
+    text-transform: uppercase;
+    margin-bottom: 2 rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--sage-light);
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.3;
+    color: var(--cream);
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--sage-light);
+  }
+
+  .hero-sub {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(245,242,235,0.55);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(245,242,235,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    right: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 2;
+    opacity: 0.5;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  /* ===== STAT BAND ===== */
+  .stat-band {
+    background: var(--sage);
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 3rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.05em;
+    display: block;
+    max-width: 140px;
+    line-height: 1.4;
+  }
+
+  /* ===== MAIN BODY ===== */
+  .article-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  /* ===== SECTION LABEL ===== */
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  /* ===== HEADINGS ===== */
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: var(--ink);
+    line-height: 2;
+    margin: 5 rem 0 2 rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--sage-pale);
+  }
+
+  h2.first-h2 {
+    margin-top: 1rem;
+  }
+
+  /* ===== PARAGRAPHS ===== */
+  p {
+    margin-bottom: 5 rem;
+    color: #2d2d2a;
+  }
+
+  /* ===== LEAD PARAGRAPH ===== */
+  .lead {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 2.5 rem;
+    border-left: 3px solid var(--sage);
+    padding-left: 1.2rem;
+  }
+
+  /* ===== BLOCKQUOTES ===== */
+  .bq-feature {
+    margin: 3rem -2rem;
+    padding: 2.5rem 3rem;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bq-feature::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 12rem;
+    color: rgba(74,124,89,0.12);
+    position: absolute;
+    top: -2rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .bq-feature p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    line-height: 1.7;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bq-feature cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--sage-light);
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bq-inline {
+    margin: 2rem 0;
+    padding: 1.5rem 1.8rem;
+    background: var(--sage-pale);
+    border-left: 4px solid var(--sage);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .bq-inline p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 2 rem;
+    font-style: italic;
+  }
+
+  .bq-inline cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--sage);
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== IMAGE PLACEHOLDER ===== */
+  .img-block {
+    margin: 3 rem -2 rem;
+    position: relative;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    background: var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 3rem 2rem;
+    border-radius: 4px;
+  }
+
+  .img-placeholder svg {
+    opacity: 0.35;
+  }
+
+  .img-caption {
+    margin-top: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding: 0 0.5rem;
+    line-height: 1.5;
+  }
+
+  /* Custom image boxes for described images */
+  .img-described {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .img-described-inner {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .img-described-icon {
+    font-size: 3rem;
+    margin-bottom: 0.8rem;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .img-described-label {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    color: rgba(245,242,235,0.5);
+    line-height: 1.5;
+  }
+
+  /* ===== CHART ===== */
+  .chart-section {
+    margin: 3rem -1rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .chart-title {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .chart-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 50px;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .bar-label {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.8rem;
+    color: var(--ink);
+    text-align: right;
+    line-height: 1.3;
+  }
+
+  .bar-track {
+    height: 20px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+  }
+
+  .bar-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .bar-streaming .bar-fill { background: var(--sage); }
+  .bar-sub .bar-fill { background: #6aaf7a; }
+  .bar-ad .bar-fill { background: #9acca6; }
+  .bar-physical .bar-fill { background: var(--rust); }
+  .bar-perf .bar-fill { background: var(--gold); }
+  .bar-dl .bar-fill { background: #b8b5a8; }
+  .bar-sync .bar-fill { background: #c9c5b7; }
+
+  .chart-note {
+    margin-top: 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* bar indent for sub-categories */
+  .bar-row.sub { padding-left: 1.5rem; }
+  .bar-row.sub .bar-track { height: 14px; }
+  .bar-row.sub .bar-label { font-size: 0.73rem; color: var(--muted); }
+
+  /* ===== STAT BOX ===== */
+  .stat-box {
+    margin: 2rem 0;
+    background: var(--rust-pale);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 6px;
+    padding: 1.5rem 1.8rem;
+  }
+
+  .stat-box-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--rust);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-box-desc {
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ===== DATA TABLE ===== */
+  .data-grid {
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .data-grid-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .data-grid-row:last-child { border-bottom: none; }
+  .data-grid-row:nth-child(even) { background: var(--cream); }
+  .data-grid-label { color: var(--ink); }
+  .data-grid-val { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--sage); font-weight: 700; }
+
+  /* ===== FOOTNOTES ===== */
+  .footnote-ref {
+    display: inline;
+    position: relative;
+  }
+
+  .fn-mark {
+    font-size: 0.7em;
+    vertical-align: super;
+    color: var(--sage);
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    border-bottom: 1px dotted var(--sage);
+    margin-left: 1px;
+    padding: 0 1px;
+  }
+
+  .fn-bubble {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.78rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    width: 260px;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    pointer-events: none;
+  }
+
+  .fn-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--ink);
+  }
+
+  .footnote-ref:hover .fn-bubble,
+  .footnote-ref:focus-within .fn-bubble {
+    display: block;
+  }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: block;
+  }
+
+  /* ===== KICKER HIGHLIGHT ===== */
+  .text-highlight {
+    background: linear-gradient(120deg, var(--sage-pale) 0%, var(--sage-pale) 100%);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+
+  /* ===== ASIDE / SIDEBAR ===== */
+  .context-aside {
+    margin: 2rem 0;
+    padding: 1.2rem 1.5rem;
+    background: #f0f0eb;
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .context-aside-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .context-aside p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(245,242,235,0.35);
+    letter-spacing: 0.08em;
+    margin: 0.3rem 0;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: rgba(26,26,24,0.92);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  nav.visible { transform: translateY(0); }
+
+  .nav-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sage-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(245,242,235,0.45);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-light); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--sage);
+    z-index: 300;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  /* ===== PLASTIC BADGE ===== */
+  .plastic-list {
+    margin: 1.2rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .plastic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.2rem 0.7rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .plastic-badge .num {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== ARTICLE SECTION WRAPPER ===== */
+  .article-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .article-section.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== KPOP4PLANET IMG BOX ===== */
+  .kpop4planet-box {
+    background: linear-gradient(135deg, #1a3d28 0%, #0d1f16 100%);
+    border-radius: 6px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .kpop4planet-icon {
+    font-size: 3.5rem;
+    flex-shrink: 0;
+  }
+
+  .kpop4planet-text h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--sage-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .kpop4planet-text p {
+    font-size: 0.82rem;
+    color: rgba(245,242,235,0.6);
+    margin: 0;
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .bq-feature { margin: 2rem -1.5rem; padding: 2rem 1.5rem; }
+    .bar-row { grid-template-columns: 110px 1fr 44px; }
+    .hero h1 { font-size: 1.8rem; }
+    .stat-band { gap: 0; }
+    .stat-item { padding: 0 1.2rem; }
+    .stat-number { font-size: 1.7rem; }
+    .chart-section { margin: 2rem -1rem; }
+    h2 { font-size: 1.3rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Sticky Nav -->
+<nav id="stickyNav">
+  <span class="nav-brand">深度報導 · 環境 &amp; 文化</span>
+  <div class="nav-links">
+    <a href="#section-story">故事</a>
+    <a href="#section-economy">應援經濟</a>
+    <a href="#section-plastic">塑膠問題</a>
+    <a href="#section-solution">出路</a>
+    <a href="#section-fans">粉絲之愛</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="vinyl" aria-hidden="true"></div>
+
+  <div class="hero-label">深度報導</div>
+
+  <h1>為什麼我們還在買 CD？<br><em>K-pop 應援經濟下的塑膠污染危機</em></h1>
+
+  <p class="hero-sub">當粉絲的愛化為塑膠，誰該為地球負責？</p>
+
+  <div class="hero-meta">
+    <span class="hero-meta-item">作者｜吳亞璇</span>
+    <span class="hero-meta-item">R14342014 · 台大新聞所</span>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</header>
+
+<!-- ===== STATS BAND ===== -->
+<div class="stat-band" aria-label="關鍵數據">
+  <div class="stat-item">
+    <span class="stat-number">14×</span>
+    <span class="stat-label">六年間 K-pop 專輯塑膠用量成長倍數</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">801.5<small style="font-size:1.2rem">噸</small></span>
+    <span class="stat-label">2022 年估計 K-pop 專輯塑膠用量</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">11.7%</span>
+    <span class="stat-label">真正聆聽所購實體專輯的消費者比例</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">57/58</span>
+    <span class="stat-label">「無CD選項」專輯中仍需購買實體CD的比例</span>
+  </div>
+</div>
+
+<!-- ===== ARTICLE BODY ===== -->
+<main class="article-wrap">
+
+  <!-- SECTION 1: 引言 -->
+  <article id="section-story" class="article-section">
+
+    <p class="lead">Celine 是一名清大的博士生，從前因為不喜歡韓國的民族性，對 K-Pop 毫無興趣，甚至對韓國文化有點討厭。然而，最近的她，在做研究之餘的興趣之一是追星。</p>
+
+    <p>她一邊展示家中的收藏，一邊笑著說：「我媽還說：『蛤？你喜歡韓團，還喜歡年紀比你小的？是有沒有吃錯藥？』」</p>
+
+    <p>Celine 表示，「確實是吃錯藥了。」</p>
+
+    <p>今年五月，有不少韓國團體<span class="footnote-ref"><span class="fn-mark" tabindex="0">[回歸]</span><span class="fn-bubble">（英文：Comeback）是指偶像團體在經歷休息期或籌備期後，發行全新音樂作品，並重新展開一系列宣傳活動的過程。</span></span>，Celine 所喜歡的團體也在其中。「這次基本上就是 all in 了，就是他們在 Weverse<span class="footnote-ref"><span class="fn-mark" tabindex="0">[Weverse]</span><span class="fn-bubble">由韓國 HYBE 娛樂旗下子公司開發營運的平台或追星社群，讓粉絲能與偶像互動，並提供直播、影音及官方商品購物等一站式服務。</span></span> 上面的專輯，我基本上是全買。」</p>
+
+    <!-- CELINE 的專輯收藏 image -->
+    <div class="img-block">
+    <img src="celine_collection.jpg.jpg" alt="Celine 的專輯收藏" style="width:100%; border-radius:4px; display:block;">
+      <p class="img-caption">▲ Celine 展示家中收藏的各版本 K-pop 專輯，多數僅作擺設用途。</p>
+    </div>
+
+    <p>在台灣，像 Celine 這樣為了支持偶像而「all in」的粉絲並非少數。在全球音樂消費早已轉向數位串流的今天，人們仍會購買專輯，加上 K-Pop 結合<span class="footnote-ref"><span class="fn-mark" tabindex="0">[簽售]</span><span class="fn-bubble">簽售是一種粉絲透過購買大量專輯來獲取與偶像近距離互動、簽名機會的商業活動。每買一張專輯通常就獲得一次抽籤機會。買越多張，中籤機率越高。中籤的幸運粉絲可以到現場（或透過視訊通話）與偶像一對一交談。</span></span>抽獎、<span class="footnote-ref"><span class="fn-mark" tabindex="0">[小卡]</span><span class="fn-bubble">「小卡」主要指偶像照片卡，是一種尺寸約名片或撲克牌大小的偶像寫真卡片，材質通常為紙質或 PVC。</span></span>蒐集等「盲盒」銷售機制，粉絲被鼓勵不斷重複購買專輯。</p>
+
+    <p>買得越多，越有機會見到偶像，也越可能抽到心儀的小卡。於是，<span class="text-highlight">專輯不再只是聆聽音樂的載體，而是粉絲不斷投入金錢與情感的賭博。</span></p>
+
+  </article>
+
+  <div class="section-divider" aria-hidden="true"><span class="divider-dot"></span><span class="divider-dot"></span><span class="divider-dot"></span></div>
+
+  <!-- SECTION 2: 全球音樂市場數據 -->
+  <article id="section-economy" class="article-section">
+    <div class="section-tag">應援經濟</div>
+    <h2 class="first-h2">當串流當道，實體 CD 為何不滅？</h2>
+
+    <p>當全球音樂消費已轉向數位串流，手機一打開就有各式各樣的音樂平台可以收聽，實體 CD 看似已是過時的載體。根據 IFPI（2025）全球音樂報告，串流音樂佔據了 2024 年全球錄音音樂收入的 69%，訂閱制串流更獨佔近五成。</p>
+
+    <p>然而，<span class="text-highlight">實體音樂仍佔整體市場的 16.4%，遠未消亡。</span>值得注意的是，2023 年亞洲的實體音樂市場更出現 14.0% 的高成長，銷售來源主要來自——南韓。</p>
+
+    <!-- ===== CHART ===== -->
+    <div class="chart-section" id="revenueChart">
+      <p class="chart-title">2024 年全球錄音音樂收入佔比</p>
+      <p class="chart-subtitle">Global Recorded Music Revenue Share by Format · IFPI Global Music Report 2025</p>
+
+      <div class="chart-bars" id="chartBars">
+        <div class="bar-row bar-streaming">
+          <span class="bar-label">串流總計</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="69" style="width:0%"></div></div>
+          <span class="bar-pct">69.0%</span>
+        </div>
+        <div class="bar-row sub bar-sub">
+          <span class="bar-label">↳ 訂閱制串流</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="51.2" style="width:0%"></div></div>
+          <span class="bar-pct">51.2%</span>
+        </div>
+        <div class="bar-row sub bar-ad">
+          <span class="bar-label">↳ 廣告支持串流</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="17.7" style="width:0%"></div></div>
+          <span class="bar-pct">17.7%</span>
+        </div>
+        <div class="bar-row bar-physical" style="margin-top:0.5rem">
+          <span class="bar-label" style="font-weight:500;color:var(--rust)">實體音樂</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="16.4" style="width:0%"></div></div>
+          <span class="bar-pct" style="color:var(--rust)">16.4%</span>
+        </div>
+        <div class="bar-row bar-perf">
+          <span class="bar-label">表演權</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="9.7" style="width:0%"></div></div>
+          <span class="bar-pct">9.7%</span>
+        </div>
+        <div class="bar-row bar-dl">
+          <span class="bar-label">下載及其他數位</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="2.8" style="width:0%"></div></div>
+          <span class="bar-pct">2.8%</span>
+        </div>
+        <div class="bar-row bar-sync">
+          <span class="bar-label">同步編排權</span>
+          <div class="bar-track"><div class="bar-fill" data-pct="2.2" style="width:0%"></div></div>
+          <span class="bar-pct">2.2%</span>
+        </div>
+      </div>
+      <p class="chart-note">資料來源：IFPI Global Music Report 2025 · 各比例以全球錄音音樂收入為基準</p>
+    </div>
+
+    <p>雖然如此，CD 對許多粉絲而言，早已不是聆聽音樂的載體，Celine 表示：「現在很多專輯都有很多版本，每個版本裡面都有一塊 CD，我不太可能每次出門都換一張，基本上藍牙連一下就可以聽了，所以 CD 對我來說比較像收藏。」</p>
+
+    <div class="bq-inline">
+      <p>「雖然現在 CD 用不太到了，它還是一個有紀念性的東西。」</p>
+      <cite>— Celine，清大博士生、K-pop 粉絲</cite>
+    </div>
+
+    <p>小謝則以另一個角度說明她買 CD 的理由：「因為實體專輯音質上的細緻度會差蠻多的，就是無損的那種音質……我把它當有點像藝術品吧！就是買一幅畫的那種感覺。你買來可以收藏展示，你甚至就是可以拿起來炫耀這種感覺。」</p>
+
+    <p>即便部分 CD 具備回收可能，也確實有人為了音質或設計而收藏與播放。但無論是紀念、音質還是美感，這些理由都難以解釋粉絲<span class="text-highlight">重複購買同一張專輯</span>的行為。</p>
+
+    <div class="stat-box">
+      <p class="stat-box-headline">僅 11.7%</p>
+      <p class="stat-box-desc">根據韓國文化產業振興院《2022 年音樂產業白皮書》，只有約 11.7% 的消費者真正欣賞或聆聽了所購實體專輯中的音樂。其餘 88% 以上的專輯，可能從未被真正「使用」。</p>
+    </div>
+
+  </article>
+
+  <div class="section-divider" aria-hidden="true"><span class="divider-dot"></span><span class="divider-dot"></span><span class="divider-dot"></span></div>
+
+  <!-- SECTION 3: 塑膠危機 -->
+  <article id="section-plastic" class="article-section">
+    <div class="section-tag">塑膠污染</div>
+    <h2>房間裡的大象：塑膠危機</h2>
+
+    <p>根據韓國環境部數據，過去六年間，K-Pop 專輯製作的塑膠量激增了約 <strong>14 倍</strong>。這龐大的資源浪費，像是一頭「房間裡的大象」，在「有供就有需、有需就有供」的循環中逐漸被正常化。</p>
+
+    <div class="bq-feature">
+      <p>「有需求才會有供給，在這個過程中要去把持平衡，一定是政府在做，但大家沒有一起做的話，其實是沒有辦法做好的。」</p>
+      <cite>— Roki，追星七年的粉絲</cite>
+    </div>
+
+    <p>Roki 直言：「除非你是那種『我們沒有要生小孩，這個地球、這個環境以後怎麼樣跟我沒有關係』的人」，否則只要談到永續經營，這就是每個人都逃避不了的共業。</p>
+
+    <h2>「假掰」的環保：手幅禁令的雙重標準</h2>
+
+    <p>當粉絲們為了一張小卡，買下無數張最終只會淪為廢棄物的塑膠專輯時，娛樂產業的環保標準也因此被部分網友批評「假掰」。</p>
+
+    <p>今年三月，TWICE 來台開演唱會，為配合環保政策，全面禁止粉絲拿一次性<span class="footnote-ref"><span class="fn-mark" tabindex="0">[手幅]</span><span class="fn-bubble">在追星文化中常見的應援物品，手幅上通常印有偶像照片、名字以及表白。粉絲會在演唱會時舉起，讓台上的偶像看到粉絲的熱情與心意，增加被偶像看見的機會。</span></span>應援，引發軒然大波。</p>
+
+    <p>當一張單薄的紙手幅被視為不環保的同時，成千上萬張由塑膠製成、被重複購買卻未必被使用的專輯，仍在「應援經濟」的推動下大量流通。</p>
+
+    <div class="bq-inline">
+      <p>「但我覺得好像也沒什麼必要禁止，因為專輯本身就已經不是很環保了。禁止這件事，好像效果也不大。」</p>
+      <cite>— Celine</cite>
+    </div>
+
+    <p>荒野保護協會志工則表示，「很多粉絲其實更願意支持環保設計。『哇，我的偶像好環保。』可是其實這些不是偶像決定的，他們再大咖也是聽經紀公司安排。」</p>
+
+    <div class="bq-feature">
+      <p>「畢竟 K-pop 已經越來越商業化了嘛，反正坦白講他們就是要賺錢啦。」</p>
+      <cite>— 小謝，K-pop 粉絲</cite>
+    </div>
+
+    <h2>從垃圾分類說起：塑膠 1–7 號的困境</h2>
+
+    <p>荒野保護協會志工也指出了綠色專輯的問題：「所謂的『可分解塑膠』，比如他說是甘蔗渣做的，或者說是稻殼、咖啡渣做的，還是什麼玉米殼，聽起來是環保沒有錯。」</p>
+
+    <p>「但他就是把這些東西跟塑膠混在一起，那就變成七號了。產生這些化學變化之後，他一樣只能焚化。除非你是純粹的像五號塑膠，那才有機會再利用，因為回收的東西一定要『單一材質』。」</p>
+
+    <p>志工解釋，塑膠有 1 號到 7 號，也就是印在塑膠上小小的三角形標誌：</p>
+
+    <div class="plastic-list">
+      <span class="plastic-badge"><span class="num">1</span>PET — 保特瓶</span>
+      <span class="plastic-badge"><span class="num">2</span>HDPE — 牛奶罐</span>
+      <span class="plastic-badge"><span class="num">3</span>PVC — 小卡常見材質</span>
+      <span class="plastic-badge"><span class="num">4</span>LDPE — 塑膠袋</span>
+      <span class="plastic-badge"><span class="num">5</span>PP — 唯一較易回收</span>
+      <span class="plastic-badge"><span class="num">6</span>PS — 保麗龍</span>
+      <span class="plastic-badge"><span class="num" style="background:var(--rust)">7</span>其他 — 幾乎無法回收</span>
+    </div>
+
+    <p>「但實務上很多都不收。」志工補充，「因為它的量太少、價值太低。」至於 7 號，就是無法被歸類的「其他類」，因為種類太雜，「可是娛樂產業在做這些東西的時候，其實沒有想過這些。我覺得現在很多環境問題，都出在大家沒有『系統性的思考』。」</p>
+
+    <h2>數字揭示的真相：獲利與廢棄物費用的對比</h2>
+
+    <p>韓國環境部透露，2022 年專輯塑膠用量約 801.5 噸，但考慮到專輯銷量已達約 7419 萬張，實際用量可能遠超估計。以 HYBE 為例，其永續管理報告顯示，2022 年發行的專輯及包裝使用了約 <strong>894.6 噸塑膠</strong>。</p>
+
+    <div class="data-grid" role="table" aria-label="韓國四大娛樂公司數據對比">
+      <div class="data-grid-row" style="background:var(--ink);color:var(--cream)">
+        <span style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;opacity:0.6">項目</span>
+        <span style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;opacity:0.6">數據</span>
+      </div>
+      <div class="data-grid-row">
+        <span class="data-grid-label">四大公司合計垃圾處理費</span>
+        <span class="data-grid-val">12 億韓元</span>
+      </div>
+      <div class="data-grid-row">
+        <span class="data-grid-label">公司 A 營業利潤（去年）</span>
+        <span class="data-grid-val">499 億韓元</span>
+      </div>
+      <div class="data-grid-row">
+        <span class="data-grid-label">公司 B 營業利潤（去年）</span>
+        <span class="data-grid-val">1,830 億韓元</span>
+      </div>
+      <div class="data-grid-row">
+        <span class="data-grid-label">公司 C 營業利潤（去年）</span>
+        <span class="data-grid-val">713 億韓元</span>
+      </div>
+      <div class="data-grid-row">
+        <span class="data-grid-label">公司 D 營業利潤（去年）</span>
+        <span class="data-grid-val">1,552 億韓元</span>
+      </div>
+    </div>
+
+    <p>這四大機構合計僅向環境部繳納了 12 億韓元的垃圾處理費，與龐大的企業獲利形成鮮明對比。</p>
+
+  </article>
+
+  <div class="section-divider" aria-hidden="true"><span class="divider-dot"></span><span class="divider-dot"></span><span class="divider-dot"></span></div>
+
+  <!-- SECTION 4: 出路 -->
+  <article id="section-solution" class="article-section">
+    <div class="section-tag">尋找出路</div>
+    <h2>NFC 智慧專輯：新技術的曙光，還是點綴？</h2>
+
+    <p>近年來，環保意識興起，許多知名團體推出可循環使用、生物溶解的專輯。例如採用玉米成分萃取的塑膠包裝，取代 PVC 材質，或使用可溶於水的水性塗層。</p>
+
+    <p>另外，經紀公司也結合實體周邊與數位音樂，透過手機與智能卡片的創新媒介——智慧專輯，或叫做 NFC 專輯。不論是追求音質的粉絲，抑或是想透過購買來支持偶像的粉絲，只要手機能支援 NFC 就可以解鎖專輯音源、高畫質照片與獨家影音。</p>
+
+    <!-- J-Hope NFC 專輯圖 -->
+    <div class="img-block">
+      
+<img src="nfc_J-Hope .jpg" alt="J-Hope NFC 專輯" style="width:100%; border-radius:4px; display:block;">
+      <p class="img-caption">▲ J-Hope《Charm of Hope》以 NFC 鑰匙圈發行，是去年四大公司 58 張「無CD選項」專輯中，唯一真正不附 CD 的作品。</p>
+    </div>
+
+    <p>然而，《韓國日報》分析，去年四大經紀公司發行的「無CD」選項的專輯，總數 58 張當中，除了 BTS 成員 J-Hope 的《Charm of Hope》之外，其餘 <strong>57 張專輯都必須購買實體 CD</strong> 才能獲得。可見經紀公司只把智慧專輯作為一種可選方案，而非替代方案。</p>
+
+    <h2>從源頭思考：產品設計的系統性問題</h2>
+
+    <p>循環台灣基金會在書面回覆中表示，「若能從更系統性的角度延伸探討背後商業模式重新定義需求本身，也會是很有意思的切入觀點。」</p>
+
+    <p>基金會的櫻庭說，「未來或許能透過數位化、共享機制、租賃模式或體驗型服務等方式，降低一次性商品與大量周邊所帶來的資源消耗。」</p>
+
+    <div class="bq-feature">
+      <p>「你今天設計這個產業鏈的時候，你能不能想一想，這東西萬一變垃圾，它好不好拆解？上面的塗料有沒有重金屬？這些都要想，而不是只想說『反正那個偶像的臉印上去、名字貼上去，粉絲就去買了』。」</p>
+      <cite>— 荒野保護協會志工</cite>
+    </div>
+
+    <p>小謝分享她在收藏周邊時的困擾：「我也有很多這種東西啊，就出於一個不捨，可是它上面只要有那個團名的話，我還是會留。」她說，那些空盒放著也不是、丟也不捨，「反正就是很多餘啊，我就都留著，甚至有的只是那個箱子裡面附的一張紙。」</p>
+
+
+
+    <p>當這些披著「綠色外衣」卻難以回收的專輯與周邊跨海來到台灣，往往成為本地回收體系的惡夢。荒野保護協會志工指出了監管上的雙重標準：「比如說再生衛生紙工廠，環境部就會去查它的廢水、污染物有沒有符合法規。」</p>
+
+
+
+
+
+
+    <p>然而，卻沒有人關注娛樂產業的商品製作，是否有符合規範，是否造成了環境上的污染。「沒有人要求娛樂產業一定要符合什麼 ISO，或是什麼標準。很多周邊其實也是外包出去做的，就是多印一個 logo、多放一個偶像照片而已，沒有人在管這件事情。」</p>
+
+
+
+  <h2>法規的「鞭長莫及」</h2>
+
+    <p>環境部在書面回覆中，坦承執法上的困境：「目前全球（包含產地韓國）尚無針對『民生娛樂消費品（如實體專輯、小卡）』設立專屬跨國包裝管制機制。」</p>
+
+    <div class="context-aside">
+      <p class="context-aside-title">台灣政策進展</p>
+      <p>環境部在回覆中提到，「本次『資源循環推動法』的修法重點，正是包括建立綠色設計準則，要求產品在規劃設計時，就應採行『單一、易分解、拆解或資源循環材質』。」若是該準則能順利執行，或許能解決複合材質專輯造成的「7 號塑膠」問題。</p>
+    </div>
+
+  </article>
+
+  <div class="section-divider" aria-hidden="true"><span class="divider-dot"></span><span class="divider-dot"></span><span class="divider-dot"></span></div>
+
+  <!-- SECTION 5: 粉絲力量 -->
+  <article id="section-fans" class="article-section">
+    <div class="section-tag">粉絲的愛與力量</div>
+    <h2>追星，作為一種情感與信仰</h2>
+
+    <p>對許多樂迷而言，花錢買下第一張專輯的瞬間，往往帶有特別的情感意義。從社群媒體或維基百科上「觀看」偶像的資訊，到實際將專輯握在手中，那是粉絲拉近心理距離的方式。</p>
+
+    <div class="bq-inline">
+      <p>「你買了之後，你會覺得你變得更貼近這個明星了，也更有動力去了解這個明星的過去跟他的生活。」</p>
+      <cite>— 小謝</cite>
+    </div>
+
+    <p>這份憧憬，有時甚至能成為生活中的動力。Roki 回憶起高中念表演科時，因為追星，她曾鼓起勇氣去參加韓國經紀公司的徵選。如今雖回歸平凡，成為台下望著偶像的「一般人」，她感嘆，「那個感覺跟心境真的差蠻多的。」</p>
+
+    <h2>KPop4Planet：當粉絲成為倡議者</h2>
+
+    <p>由一群 K-pop 粉絲所創辦的環保團體 KPop4Planet，就曾在 2024 年舉辦「拒絕更多塑膠」遊行，號召經紀公司停止這樣浪費的商業模式。他們指出，Z 世代粉絲多以數位方式聽音樂，實體 CD 已不必要。</p>
+
+    <!-- KPop4Planet 倡議網站畫面 -->
+    <img src="kpop4planet.jpg" alt="KPop4Planet 倡議網站截圖" style="width:100%; border-radius:4px; display:block;">
+    <p class="img-caption" style="margin-top:-1rem; margin-bottom:1.5rem;">▲ KPop4Planet 倡議網站截圖示意（圖：KPop4Planet 官方網站）</p>
+<p>由一群 K-pop 粉絲所創辦的環保團體 KPop4Planet，就曾在 2024 年舉辦「拒絕更多塑膠」遊行，號召經紀公司停止這樣浪費的商業模式。他們指出，Z 世代粉絲多以數位方式聽音樂，實體 CD 已不必要。</p>
+
+<p>KPop4Planet 也於同年發起<a href="https://www.kpop4planet.com/campaign/more/30" target="_blank" style="color:var(--sage); text-decoration:underline;">「塑膠專輯罪惡（Plastic Album Sins）」倡議</a>，要求娛樂公司停止誘使粉絲過度消費的行銷策略、披露專輯塑膠汙染與碳排關聯，並制定改善計畫。線上連署很快破萬，KPop4Planet 也受邀至首爾的國會議事堂，討論 K-pop 產業與塑膠汙染的關聯。</p>
+    <p>KPop4Planet 也於同年要求娛樂公司披露專輯塑膠汙染與碳排關聯，並制定改善計畫。</p>
+
+    <div class="bq-inline">
+      <p>「就算你們當不成明星，但是當你喜歡的明星為某個族群發聲的時候，或是寫關於某個議題的歌，你會覺得蠻驕傲的。」</p>
+      <cite>— 小謝</cite>
+    </div>
+
+    <div class="bq-feature">
+      <p>「追星不只是一種文化，有時能推動一些⋯⋯，我覺得很棒的，也反而是一種讓世界變得更好的手段。」</p>
+      <cite>— Roki，追星七年</cite>
+    </div>
+
+  </article>
+
+  <div class="section-divider" aria-hidden="true"><span class="divider-dot"></span><span class="divider-dot"></span><span class="divider-dot"></span></div>
+
+  <!-- CONCLUSION -->
+  <article class="article-section">
+    <div class="section-tag">結語</div>
+    <h2>共業，也是共同的責任</h2>
+
+    <p>粉絲的愛如此純粹、巨大，且充滿了讓世界共好的善意。然而，在當代 K-pop 奉銷量為圭臬的商業模式下，形成了對粉絲口袋與地球資源的雙重剝削。</p>
+
+    <div class="bq-feature">
+      <p>「環境只有一個，互相啦。」</p>
+      <cite>— Roki</cite>
+    </div>
+
+    <p>對環境所形成的破壞，不能咎責於單一角色，唯有政府、企業與消費者共同承擔，這份對偶像的愛，才不會淪為地球最沉重的負擔。</p>
+
+    <p>K-pop 依然在數位時代裡高歌實體銷售的奇蹟，而這場由粉絲情感、企業獲利與跨境監管漏洞交織而成的塑膠狂歡，在法規止步的國界線上，短時間內依舊看不到終點。</p>
+
+    <p>那些依然躺在後座未曾被播放的 CD、或堆疊在櫃子一角被稱為「夯枷」（台語，意指多此一舉）的包裝，正靜靜地考驗著台灣環境政策的防禦韌性。</p>
+  </article>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>為什麼我們還在買 CD？ K-pop 應援經濟下的塑膠污染危機</p>
+  <p style="margin-top:0.5rem">作者｜吳亞璇 · R14342014 · 國立臺灣大學新聞研究所</p>
+  <p style="margin-top:0.8rem; font-size:0.58rem; opacity:0.25">本報導為學術研究用途。圖片欄位請置換為實際受訪者提供之照片。</p>
+</footer>
+
+<script>
+// ===== Scroll progress bar =====
+const progressBar = document.getElementById('progressBar');
+const nav = document.getElementById('stickyNav');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  progressBar.style.width = pct + '%';
+
+  if (scrollTop > window.innerHeight * 0.6) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+});
+
+// ===== Intersection Observer for scroll animations =====
+const sections = document.querySelectorAll('.article-section');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.08 });
+
+sections.forEach(s => obs.observe(s));
+
+// ===== Animate chart bars on scroll =====
+const chartObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const bars = e.target.querySelectorAll('.bar-fill[data-pct]');
+      bars.forEach((bar, i) => {
+        const pct = parseFloat(bar.getAttribute('data-pct'));
+        setTimeout(() => {
+          bar.style.width = (pct / 69 * 100) + '%';
+        }, i * 100);
+      });
+      chartObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const chart = document.getElementById('revenueChart');
+if (chart) chartObs.observe(chart);
+</script>
+
+</body>
+</html>
